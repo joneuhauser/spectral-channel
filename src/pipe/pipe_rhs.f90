@@ -402,8 +402,9 @@ contains
   !       maximum of the sum.  kx = nx alfa0 and M/r (M the largest azimuthal
   !       mode at the radius) are the largest wavenumbers the Fourier
   !       directions carry, so deltat = cflmax/CFL bounds |lambda| deltat of the
-  !       advection there; the explicit RK3 part is stable up to sqrt(3), so
-  !       cflmax <= 1.6.  The physical spacing underestimates the largest
+  !       advection there; the explicit RK3 part is stable up to sqrt(3):
+  !       cflmax 1.7 for turbulent runs (the old point form ran them stably
+  !       with larger steps), 1.5 for nearly laminar ones.  The physical spacing underestimates the largest
   !       wavenumber by pi nx/nxd ~ 2 (dealiasing): with only the axial term
   !       active (nearly laminar flow) a CFL of 1 in physical spacing put the
   !       top axial mode at |lambda| deltat = 2.0, unstable.  "point" (its
